@@ -1,0 +1,296 @@
+
+      {/* Planning Details */}
+      <CommentableSection
+        sectionId="planning-details"
+        sectionName="Planning Details"
+        commentCount={getCommentCountForSection('planning-details')}
+        unresolvedCount={getUnresolvedCountForSection('planning-details')}
+        onAddComment={handleAddComment}
+        onViewComments={() => setIsCommentPanelOpen(true)}
+      >
+        <Collapsible defaultOpen={false} className="w-full">
+          <div className="w-full group bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <div className="flex items-center justify-between px-6 py-4 hover:bg-slate-50/50 transition-colors">
+              <CollapsibleTrigger className="flex items-center gap-3 flex-1 text-left">
+                <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center bg-cyan-100")}>
+                  <Calendar className="h-5 w-5 text-cyan-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-slate-900">Planning Details</h3>
+                  <p className="text-xs text-slate-500">Timeline, categorization & confidence</p>
+                </div>
+              </CollapsibleTrigger>
+              <div className="flex items-center gap-3">
+                <CollapsibleTrigger>
+                  <ChevronDown className="h-5 w-5 text-slate-400 transition-transform group-data-[state=open]:rotate-180" />
+                </CollapsibleTrigger>
+              </div>
+            </div>
+            <CollapsibleContent>
+              <div className="border-t border-slate-200">
+                <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                  {getStatusBadge(getPlanningStatus())}
+                  <div className="flex items-center gap-2">
+                    {!isEditing('planning') ? (
+                      <Button
+                        onClick={() => startEditing('planning')}
+                        variant="ghost"
+                        size="sm"
+                        className="h-8 px-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                      >
+                        <Edit2 className="h-4 w-4 mr-1.5" />
+                        Edit
+                      </Button>
+                    ) : (
+                      <>
+                        <Button
+                          onClick={() => saveSection()}
+                          size="sm"
+                          className="h-8 px-3 bg-cyan-600 hover:bg-cyan-700"
+                        >
+                          <Save className="h-4 w-4 mr-1.5" />
+                          Save
+                        </Button>
+                        <Button
+                          onClick={() => cancelEditing()}
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 px-3"
+                        >
+                          <XCircle className="h-4 w-4 mr-1.5" />
+                          Cancel
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                </div>
+                {!isEditing('planning') ? (
+                  <div className="px-6 py-6">
+                    <div className="grid grid-cols-2 gap-6">
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">Project Categorization</Label>
+                        <p className="text-sm text-slate-900 font-medium">{formData.priority || '-'}</p>
+                      </div>
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">Type</Label>
+                        <p className="text-sm text-slate-900 font-medium">{formData.type || '-'}</p>
+                      </div>
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">Confidence Level</Label>
+                        <p className="text-sm text-slate-900 font-medium">{formData.confidenceLevel || '-'}</p>
+                      </div>
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">Planned Start Date</Label>
+                        <p className="text-sm text-slate-900 font-medium">{formData.plannedStartDate || '-'}</p>
+                      </div>
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">Planned End Date</Label>
+                        <p className="text-sm text-slate-900 font-medium">{formData.plannedEndDate || '-'}</p>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="px-6 py-6 bg-slate-50/50">
+                    <div className="grid grid-cols-2 gap-4 mb-6">
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">Project Categorization</Label>
+                        <select
+                          value={tempFormData.priority}
+                          onChange={(e) => updateTempData('priority', e.target.value)}
+                          className="w-full h-10 px-3 rounded-md border border-slate-300 text-sm"
+                        >
+                          <option value="Basic">Basic</option>
+                          <option value="Standard">Standard</option>
+                          <option value="Complex">Complex</option>
+                        </select>
+                      </div>
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">Type</Label>
+                        <select
+                          value={tempFormData.type}
+                          onChange={(e) => updateTempData('type', e.target.value)}
+                          className="w-full h-10 px-3 rounded-md border border-slate-300 text-sm"
+                        >
+                          <option value="Infrastructure">Infrastructure</option>
+                          <option value="Platform">Platform</option>
+                          <option value="Application">Application</option>
+                          <option value="Process">Process</option>
+                          <option value="Service">Service</option>
+                        </select>
+                      </div>
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">Confidence Level</Label>
+                        <select
+                          value={tempFormData.confidenceLevel}
+                          onChange={(e) => updateTempData('confidenceLevel', e.target.value)}
+                          className="w-full h-10 px-3 rounded-md border border-slate-300 text-sm"
+                        >
+                          <option value="Low">Low</option>
+                          <option value="Medium">Medium</option>
+                          <option value="High">High</option>
+                        </select>
+                      </div>
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">Start Date</Label>
+                        <Input
+                          type="date"
+                          value={tempFormData.plannedStartDate}
+                          onChange={(e) => updateTempData('plannedStartDate', e.target.value)}
+                          className="h-10"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">End Date</Label>
+                        <Input
+                          type="date"
+                          value={tempFormData.plannedEndDate}
+                          onChange={(e) => updateTempData('plannedEndDate', e.target.value)}
+                          className="h-10"
+                        />
+                      </div>
+                    </div>
+                    <div className="flex gap-3 pt-4 border-t border-slate-200">
+                      <Button onClick={saveSection} size="sm" className="h-9 bg-cyan-600 hover:bg-cyan-700">
+                        <Save className="h-4 w-4 mr-2" />
+                        Save Changes
+                      </Button>
+                      <Button onClick={cancelEditing} variant="outline" size="sm" className="h-9">
+                        <XCircle className="h-4 w-4 mr-2" />
+                        Cancel
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </CollapsibleContent>
+          </div>
+        </Collapsible>
+      </CommentableSection>
+
+      {/* Status & Classification */}
+      <CommentableSection
+        sectionId="status-classification"
+        sectionName="Status & Classification"
+        commentCount={getCommentCountForSection('status-classification')}
+        unresolvedCount={getUnresolvedCountForSection('status-classification')}
+        onAddComment={handleAddComment}
+        onViewComments={() => setIsCommentPanelOpen(true)}
+      >
+        <Collapsible defaultOpen={false} className="w-full">
+          <div className="w-full group bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <div className="flex items-center justify-between px-6 py-4 hover:bg-slate-50/50 transition-colors">
+              <CollapsibleTrigger className="flex items-center gap-3 flex-1 text-left">
+                <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center bg-rose-100")}>
+                  <Activity className="h-5 w-5 text-rose-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-slate-900">Status & Classification</h3>
+                  <p className="text-xs text-slate-500">Current state and workflow stage</p>
+                </div>
+              </CollapsibleTrigger>
+              <div className="flex items-center gap-3">
+                <CollapsibleTrigger>
+                  <ChevronDown className="h-5 w-5 text-slate-400 transition-transform group-data-[state=open]:rotate-180" />
+                </CollapsibleTrigger>
+              </div>
+            </div>
+            <CollapsibleContent>
+              <div className="border-t border-slate-200">
+                <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                  {getStatusBadge(formData.status && formData.stage ? 'Completed' : 'In Progress')}
+                  <div className="flex items-center gap-2">
+                    {!isEditing('status') ? (
+                      <Button
+                        onClick={() => startEditing('status')}
+                        variant="ghost"
+                        size="sm"
+                        className="h-8 px-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                      >
+                        <Edit2 className="h-4 w-4 mr-1.5" />
+                        Edit
+                      </Button>
+                    ) : (
+                      <>
+                        <Button
+                          onClick={() => saveSection()}
+                          size="sm"
+                          className="h-8 px-3 bg-rose-600 hover:bg-rose-700"
+                        >
+                          <Save className="h-4 w-4 mr-1.5" />
+                          Save
+                        </Button>
+                        <Button
+                          onClick={() => cancelEditing()}
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 px-3"
+                        >
+                          <XCircle className="h-4 w-4 mr-1.5" />
+                          Cancel
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                </div>
+                {!isEditing('status') ? (
+                  <div className="px-6 py-6">
+                    <div className="grid grid-cols-2 gap-6">
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">Status</Label>
+                        <p className="text-sm text-slate-900 font-medium">{formData.status}</p>
+                      </div>
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">Stage (PMI Process Group)</Label>
+                        <p className="text-sm text-slate-900 font-medium">{formData.stage}</p>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="px-6 py-6 bg-slate-50/50">
+                    <div className="grid grid-cols-2 gap-4 mb-6">
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">Status</Label>
+                        <select
+                          value={tempFormData.status}
+                          onChange={(e) => updateTempData('status', e.target.value)}
+                          className="w-full h-10 px-3 rounded-md border border-slate-300 text-sm"
+                        >
+                          <option value="Draft">Draft</option>
+                          <option value="In Review">In Review</option>
+                          <option value="Approved">Approved</option>
+                          <option value="On Hold">On Hold</option>
+                          <option value="Closed">Closed</option>
+                        </select>
+                      </div>
+                      <div>
+                        <Label className="text-xs uppercase tracking-wide text-slate-500 mb-2 block">Stage (PMI Process Group)</Label>
+                        <select
+                          value={tempFormData.stage}
+                          onChange={(e) => updateTempData('stage', e.target.value)}
+                          className="w-full h-10 px-3 rounded-md border border-slate-300 text-sm"
+                        >
+                          <option value="Initiating">Initiating</option>
+                          <option value="Planning">Planning</option>
+                          <option value="Executing">Executing</option>
+                          <option value="Monitoring">Monitoring & Controlling</option>
+                          <option value="Closing">Closing</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div className="flex gap-3 pt-4 border-t border-slate-200">
+                      <Button onClick={saveSection} size="sm" className="h-9 bg-rose-600 hover:bg-rose-700">
+                        <Save className="h-4 w-4 mr-2" />
+                        Save Changes
+                      </Button>
+                      <Button onClick={cancelEditing} variant="outline" size="sm" className="h-9">
+                        <XCircle className="h-4 w-4 mr-2" />
+                        Cancel
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </CollapsibleContent>
+          </div>
+        </Collapsible>
+      </CommentableSection>

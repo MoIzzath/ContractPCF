@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="VF.Contract" constructor="ContractDetailsPage" version="0.0.1" display-name-key="ContractDetailsPage" description-key="ContractDetailsPage description" control-type="virtual" >
+    <!--external-service-usage node declares whether this 3rd party PCF control is using external service or not, if yes, this control will be considered as premium and please also add the external domain it is using.
+    If it is not using any external service, please set the enabled="false" and DO NOT add any domain below. The "enabled" will be false by default.
+    Example1:
+      <external-service-usage enabled="true">
+        <domain>www.Microsoft.com</domain>
+      </external-service-usage>
+    Example2:
+      <external-service-usage enabled="false">
+      </external-service-usage>
+    -->
+    <external-service-usage enabled="false">
+      <!--UNCOMMENT TO ADD EXTERNAL DOMAINS
+      <domain></domain>
+      <domain></domain>
+      -->
+    </external-service-usage>
+    <!-- property node identifies a specific, configurable piece of data that the control expects from CDS -->
+    <property name="contractName" display-name-key="ContractName_Display" of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="alias" display-name-key="Alias_Display" of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="description" display-name-key="Description_Display" of-type="SingleLine.TextArea" usage="bound" required="false" />
+    <property name="status" display-name-key="Status_Display" of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="productCategory" display-name-key="ProductCategory_Display" of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="startDate" display-name-key="StartDate_Display" of-type="DateAndTime.DateOnly" usage="bound" required="false" />
+    <property name="endDate" display-name-key="EndDate_Display" of-type="DateAndTime.DateOnly" usage="bound" required="false" />
+    <property name="establishmentCost" display-name-key="EstablishmentCost_Display" of-type="Currency" usage="bound" required="false" />
+    <property name="annualContractValue" display-name-key="AnnualContractValue_Display" of-type="Currency" usage="bound" required="false" />
+    <property name="totalContractValue" display-name-key="TotalContractValue_Display" of-type="Currency" usage="bound" required="false" />
+    <property name="autoRenewal" display-name-key="AutoRenewal_Display" of-type="TwoOptions" usage="bound" required="false" />
+    <property name="cancellationNoticePeriod" display-name-key="CancellationNotice_Display" of-type="Whole.None" usage="bound" required="false" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <css path="css/ContractDetailsPage.css" order="2" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.68.0" />
+      <!-- UNCOMMENT TO ADD MORE RESOURCES
+      <resx path="strings/ContractDetailsPage.1033.resx" version="1.0.0" />
+      -->
+    </resources>
+    <!-- UNCOMMENT TO ENABLE THE SPECIFIED API
+    <feature-usage>
+      <uses-feature name="Device.captureAudio" required="true" />
+      <uses-feature name="Device.captureImage" required="true" />
+      <uses-feature name="Device.captureVideo" required="true" />
+      <uses-feature name="Device.getBarcodeValue" required="true" />
+      <uses-feature name="Device.getCurrentPosition" required="true" />
+      <uses-feature name="Device.pickFile" required="true" />
+      <uses-feature name="Utility" required="true" />
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+    -->
+  </control>
+</manifest>
